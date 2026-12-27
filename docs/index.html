@@ -29,12 +29,12 @@
 <h2>Check your own project</h2>
 <p>Use a trusted project with Python 3.10+ and pytest 8 or 9. Collection imports project code. Run these commands in your virtual environment.</p>
 <div class="row"><b>1. Install and capture a baseline</b><button data-copy="first">Copy</button></div>
-<pre id="first">python -m pip install https://github.com/kardoonIN/pytest-discovery-lab/archive/refs/tags/v0.2.0.zip
-pytest-discovery capture baseline.json tests</pre>
+<pre id="first">python -m pip install pytest-discovery-lab
+pytest-discovery capture baseline.json</pre>
 <div class="row"><b>2. After your change, compare</b><button data-copy="next">Copy</button></div>
-<pre id="next">pytest-discovery capture current.json tests
+<pre id="next">pytest-discovery capture current.json
 pytest-discovery compare baseline.json current.json</pre>
-<p>Use fresh filenames for each capture. Exit code 1 means a test ID disappeared. Renames appear as a removal and an addition. Run your tests separately to check that they pass.</p>
+<p>Run both captures from the project root so pytest uses your configured test paths. Use fresh filenames for each capture. Exit code 1 means a test ID disappeared. Renames appear as a removal and an addition. Run your tests separately to check that they pass.</p>
 <footer><a href="https://github.com/kardoonIN/pytest-discovery-lab/blob/main/.github/workflows/check.yml">See the CI workflow ↗</a><a href="https://github.com/kardoonIN/pytest-discovery-lab/issues/new/choose">Report a problem ↗</a></footer>
 </main>
 </html>

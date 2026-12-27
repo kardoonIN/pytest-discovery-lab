@@ -14,17 +14,17 @@ Suppose CI collects 200 tests both times. One new test can hide the loss of anot
 
 ## Install in your project's virtual environment
 
-Use Python 3.10 or newer with pytest 8 or 9. Install from the tagged GitHub release.
+Use Python 3.10 or newer with pytest 8 or 9. Install [pytest-discovery-lab from PyPI](https://pypi.org/project/pytest-discovery-lab/).
 
 ```sh
-python -m pip install https://github.com/kardoonIN/pytest-discovery-lab/archive/refs/tags/v0.2.0.zip
-pytest-discovery capture baseline.json tests
+python -m pip install pytest-discovery-lab
+pytest-discovery capture baseline.json
 ```
 
-After changing the project, run these commands from the same directory.
+Run both captures from the project root. Leave out explicit paths to check changes to `testpaths`. If CI runs `pytest tests`, append `tests` to both capture commands to match CI instead.
 
 ```sh
-pytest-discovery capture current.json tests
+pytest-discovery capture current.json
 pytest-discovery compare baseline.json current.json
 ```
 
@@ -54,7 +54,7 @@ On Linux and macOS, use `python3` and `.venv/bin/python`. The example deliberate
 Review the baseline for sensitive names before committing it. After installing the project and the tool in a fresh CI checkout, add these steps. A missing test fails the comparison even if every remaining test passes.
 
 ```yaml
-- run: pytest-discovery capture current.json tests
+- run: pytest-discovery capture current.json
 - run: pytest-discovery compare baseline.json current.json
 - run: python -m pytest tests
 ```
