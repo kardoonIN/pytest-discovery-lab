@@ -1,15 +1,52 @@
 # pytest discovery lab
 
-Why does pytest find a different test when you add --pyargs? Run six small experiments with a local checks folder and a same-named Python package on PYTHONPATH.
+Find tests that disappear when you change a pytest configuration, move files, or switch Python environments. Save two lists of test IDs, then compare them without parsing console output.
 
-## Run on Windows with Python 3.13
+## Try it in this repository
 
-    python -m venv .venv
-    .venv\Scripts\python -m pip install "pytest>=9,<10"
-    .venv\Scripts\python lab.py
+Use Python 3.13 and pytest 9. In a fresh checkout, run these commands in PowerShell.
 
-On Linux or macOS, use python3 and .venv/bin/python instead.
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install "pytest>=9,<10"
+.venv\Scripts\python discovery.py capture before.json test_discovery.py
+.venv\Scripts\python discovery.py capture after.json test_discovery.py -k "not empty_collection"
+.venv\Scripts\python discovery.py compare before.json after.json
+```
 
-The first row finds the local folder. The second prefers the importable package because --pyargs tries Python module lookup first. An explicit target overrides testpaths. If module lookup fails, pytest tries a literal path. That explains why the last row expects a lookup error for the wildcard.
+On Linux and macOS, use `python3` and `.venv/bin/python`. The example deliberately excludes one test. Expect exit code 1 and this report.
 
-The script collects dummy tests in a temporary directory and removes it afterward. It never runs your test suite. An unexpected result exits with a nonzero status.
+```text
+- test_discovery.py::test_empty_collection
+1 missing, 0 added
+```
+
+## Check your project
+
+Run capture from the same project root in both environments. Use the Python interpreter for each environment and the absolute path to discovery.py. Give each capture a new JSON filename. Pass pytest selectors after the filename.
+
+```sh
+python /path/to/discovery.py capture local.json tests
+python /path/to/discovery.py capture ci.json tests -m "not slow"
+python /path/to/discovery.py compare local.json ci.json
+```
+
+Capture uses pytest collection. It imports test modules, plugins, and conftest files, so use trusted projects. Collection does not run test bodies in normal pytest operation. A successful empty collection saves an empty list. Keep snapshots private if test names or parameter values contain sensitive information.
+
+| Compare exit code | Meaning |
+| --- | --- |
+| 0 | All baseline IDs are present. Additions are allowed. |
+| 1 | At least one baseline ID is missing. |
+| 2 | Invalid arguments, unreadable files, or invalid snapshot data. |
+
+Order does not matter. Duplicate IDs count separately. Renamed tests appear as one missing and one added. This checks selection, not execution or test results.
+
+## Why did pytest select different tests?
+
+Run `python lab.py` for six isolated examples. With a local checks directory and an importable package of the same name, pytest can select different files when you add `--pyargs`. The examples use disposable directories.
+
+## Contribute
+
+Run `python -m pytest -q test_discovery.py` and `python lab.py` before submitting a change. For a bug report, include Python and pytest versions, the commands, and a minimal example with fictional names. Please omit private project files.
+
+MIT licensed.
