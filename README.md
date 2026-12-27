@@ -56,7 +56,7 @@ Review the baseline for sensitive names before committing it. After installing t
 ```yaml
 - run: pytest-discovery capture current.json
 - run: pytest-discovery compare baseline.json current.json
-- run: python -m pytest tests
+- run: python -m pytest
 ```
 
 See [our workflow](.github/workflows/check.yml) for a working example. Update the baseline after reviewing intentional changes. Use separate baselines for environments that collect different tests.
