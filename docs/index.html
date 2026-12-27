@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two pytest collection snapshots. Find missing, added, or duplicate test IDs before a green CI run hides a change in test discovery.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Find missing pytest tests | pytest discovery lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+<header><strong><span aria-hidden="true">[±]</span> pytest discovery lab</strong><a href="https://github.com/kardoonIN/pytest-discovery-lab">GitHub ↗</a></header>
+<main>
+<h1>Did your tests pass,<br>or did they <em>disappear?</em></h1>
+<p>A green build can hide a missing test. Compare the test IDs pytest collected before and after a change, even when the counts match.</p>
+<section aria-labelledby="try">
+<div class="row"><h2 id="try">Compare snapshots</h2><button id="reset">Reset example</button></div>
+<p>Choose an example or paste two JSON arrays. The comparison stays in your browser.</p>
+<div class="choices">
+<button data-mode="swap" aria-pressed="true">Same count, different tests</button>
+<button data-mode="order" aria-pressed="false">Reordered</button>
+<button data-mode="duplicate" aria-pressed="false">Missing duplicate</button>
+</div>
+<div class="editors">
+<label>Before<textarea id="before" spellcheck="false" autocapitalize="off" rows="6"></textarea></label>
+<label>After<textarea id="after" spellcheck="false" autocapitalize="off" rows="6"></textarea></label>
+</div>
+<div class="result" aria-live="polite"><strong id="summary"></strong><pre id="diff"></pre></div>
+<noscript>Enable JavaScript to use the local comparison, or install the command below.</noscript>
+</section>
+<h2>Check your own project</h2>
+<p>Use a trusted project with Python 3.10+ and pytest 8 or 9. Collection imports project code. Run these commands in your virtual environment.</p>
+<div class="row"><b>1. Install and capture a baseline</b><button data-copy="first">Copy</button></div>
+<pre id="first">python -m pip install https://github.com/kardoonIN/pytest-discovery-lab/archive/refs/tags/v0.2.0.zip
+pytest-discovery capture baseline.json tests</pre>
+<div class="row"><b>2. After your change, compare</b><button data-copy="next">Copy</button></div>
+<pre id="next">pytest-discovery capture current.json tests
+pytest-discovery compare baseline.json current.json</pre>
+<p>Use fresh filenames for each capture. Exit code 1 means a test ID disappeared. Renames appear as a removal and an addition. Run your tests separately to check that they pass.</p>
+<footer><a href="https://github.com/kardoonIN/pytest-discovery-lab/blob/main/.github/workflows/check.yml">See the CI workflow ↗</a><a href="https://github.com/kardoonIN/pytest-discovery-lab/issues/new/choose">Report a problem ↗</a></footer>
+</main>
+</html>

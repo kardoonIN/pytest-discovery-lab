@@ -1,0 +1,28 @@
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 5%; max-width: 1120px; background: #f8f9f5; color: #172b29; font: 1rem/1.55 system-ui,sans-serif }
+header,footer,.row,.choices { display: flex; gap: .7rem; justify-content: space-between; align-items: center; flex-wrap: wrap }
+header,footer { padding: 1.6rem 0; border-bottom: 1px solid #ccd6ce }
+header strong { font: bold 1rem monospace }
+header span,a,em { color: #00694f }
+a { text-underline-offset: .24em }
+h1 { font-size: clamp(2rem,6.4vw,4.8rem); line-height: 1.04; letter-spacing: -.055em; margin: .9em 0 .33em }
+em { font-family: Georgia,serif }
+p { color: #445754; max-width: 70ch; margin: .6rem 0 1.5rem }
+h1+p { font-size: 1.15rem }
+section { margin: 2.4rem 0; background: white; border: 1px solid #d2dcd5; padding: clamp(1rem,3vw,2rem); border-radius: 18px }
+h2 { font-size: 1.45rem; letter-spacing: -.03em; margin: 0 }
+button { cursor: pointer; background: #fff; border: 1px solid #b4c4bd; padding: .55rem .8rem; color: #164639; font: 600 .86rem system-ui; border-radius: 8px }
+button:hover { background: #edf6f0 }
+button[aria-pressed=true] { color: white; background: #00694f; border-color: #00694f }
+:focus-visible { outline: 3px solid #2582da; outline-offset: 2px }
+.choices { justify-content: start; margin-bottom: 1.3rem }
+.editors { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); gap: 1rem }
+label { font-weight: 600; min-width: 0 }
+textarea,pre { font: .9rem/1.6 ui-monospace,Consolas,monospace; padding: 1rem; border-radius: 10px; width: 100%; white-space: pre-wrap; overflow-wrap: anywhere }
+textarea { display: block; margin-top: .4rem; resize: vertical; background: #f8faf8; color: inherit; border: 1px solid #c2d0c9 }
+pre,.result { color: #eafff7; background: #142e2c }
+.result { padding: 1rem; border-radius: 10px; margin-top: 1.2rem }
+.result pre { padding: 0; margin: .4rem 0 0; max-height: 20rem; overflow: auto }
+.result strong { color: #97efc6 }
+.result[data-alert=true] strong { color: #ffca99 }
+footer { border-top: 1px solid #ccd6ce; margin-top: 2rem }

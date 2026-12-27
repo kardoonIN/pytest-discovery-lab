@@ -2,6 +2,16 @@
 
 Find tests that disappear when you change a pytest configuration, move files, or switch Python environments. Save two lists of test IDs, then compare them without parsing console output.
 
+**[Try the browser demo](https://kardoonin.github.io/pytest-discovery-lab/)** · [Report a discovery problem](https://github.com/kardoonIN/pytest-discovery-lab/issues/new/choose)
+
+Suppose CI collects 200 tests both times. One new test can hide the loss of another. Comparing IDs shows exactly what changed.
+
+```text
+- tests/test_auth.py::test_logout
++ tests/test_auth.py::test_reset
+1 missing, 1 added
+```
+
 ## Install in your project's virtual environment
 
 Use Python 3.10 or newer with pytest 8 or 9. Install from the tagged GitHub release.

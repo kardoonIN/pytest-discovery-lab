@@ -1,0 +1,20 @@
+name: Report a discovery problem
+description: Share a collection change you need help diagnosing.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Replace private names, paths and parameters with fictional examples.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What changed in your project?
+      placeholder: I moved tests into a package and CI collected fewer tests.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: Include a small example, commands and Python and pytest versions if available.
+    validations:
+      required: true
