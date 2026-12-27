@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-discovery-lab"
+version = "0.2.0"
+description = "Detect missing pytest tests by comparing collection snapshots"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pytest>=8,<10"]
+
+[project.scripts]
+pytest-discovery = "pytest_discovery_lab:main"
+
+[project.urls]
+Repository = "https://github.com/kardoonIN/pytest-discovery-lab"
+Issues = "https://github.com/kardoonIN/pytest-discovery-lab/issues"
+
+[tool.setuptools]
+py-modules = ["pytest_discovery_lab"]

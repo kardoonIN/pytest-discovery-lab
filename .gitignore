@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 before.json
 after.json
+build/
+dist/
+*.egg-info/
+current.json

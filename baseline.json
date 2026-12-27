@@ -1,0 +1,12 @@
+[
+  "test_discovery.py::test_capture_and_compare",
+  "test_discovery.py::test_empty_collection",
+  "test_discovery.py::test_bad_collection",
+  "test_discovery.py::test_existing_file",
+  "test_discovery.py::test_diff[after0-0]",
+  "test_discovery.py::test_diff[after1-0]",
+  "test_discovery.py::test_diff[after2-1]",
+  "test_discovery.py::test_diff[after3-1]",
+  "test_discovery.py::test_diff[after4-2]",
+  "test_discovery.py::test_diff[after5-2]"
+]

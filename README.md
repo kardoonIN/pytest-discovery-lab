@@ -2,6 +2,24 @@
 
 Find tests that disappear when you change a pytest configuration, move files, or switch Python environments. Save two lists of test IDs, then compare them without parsing console output.
 
+## Install in your project's virtual environment
+
+Use Python 3.10 or newer with pytest 8 or 9. Install from the tagged GitHub release.
+
+```sh
+python -m pip install https://github.com/kardoonIN/pytest-discovery-lab/archive/refs/tags/v0.2.0.zip
+pytest-discovery capture baseline.json tests
+```
+
+After changing the project, run these commands from the same directory.
+
+```sh
+pytest-discovery capture current.json tests
+pytest-discovery compare baseline.json current.json
+```
+
+Each capture requires a fresh filename. Keep the original baseline until you have reviewed missing and renamed tests.
+
 ## Try it in this repository
 
 Use Python 3.13 and pytest 9. In a fresh checkout, run these commands in PowerShell.
@@ -21,15 +39,17 @@ On Linux and macOS, use `python3` and `.venv/bin/python`. The example deliberate
 1 missing, 0 added
 ```
 
-## Check your project
+## Check pull requests
 
-Run capture from the same project root in both environments. Use the Python interpreter for each environment and the absolute path to discovery.py. Give each capture a new JSON filename. Pass pytest selectors after the filename.
+Review the baseline for sensitive names before committing it. After installing the project and the tool in a fresh CI checkout, add these steps. A missing test fails the comparison even if every remaining test passes.
 
-```sh
-python /path/to/discovery.py capture local.json tests
-python /path/to/discovery.py capture ci.json tests -m "not slow"
-python /path/to/discovery.py compare local.json ci.json
+```yaml
+- run: pytest-discovery capture current.json tests
+- run: pytest-discovery compare baseline.json current.json
+- run: python -m pytest tests
 ```
+
+See [our workflow](.github/workflows/check.yml) for a working example. Update the baseline after reviewing intentional changes. Use separate baselines for environments that collect different tests.
 
 Capture uses pytest collection. It imports test modules, plugins, and conftest files, so use trusted projects. Collection does not run test bodies in normal pytest operation. A successful empty collection saves an empty list. Keep snapshots private if test names or parameter values contain sensitive information.
 
